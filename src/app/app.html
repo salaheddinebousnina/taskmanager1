@@ -1,0 +1,19 @@
+
+<h1>hello angular</h1>
+<p>Original: {{ 'hello angular' }}</p>
+<p>Uppercase: {{ 'hello angular' | uppercase }}</p>
+<p>Lowercase: {{ 'HELLO ANGULAR' | lowercase }}</p>
+<p>Titlecase: {{ 'learn angular framework' | titlecase }}</p>
+<p>Default: {{ today }}</p>
+<p>Short Date: {{ today | date:'shortDate' }}</p>
+<p>Full Date: {{ today | date:'fullDate' }}</p>
+<p>Custom Format: {{ today | date:'yyyy/MM/dd HH:mm' }}</p>
+<p>Price (default): {{ price }}</p>
+<p>Price (2 decimals): {{ price | number:'1.2-2' }}</p>
+<p>Currency: {{ price | currency:'USD' }}</p>
+<p>Percentage: {{ percentage | percent }}</p>
+
+@for (task of tasks; track task.id) {
+<app-task [taskTitle]="task.title" [isDone]="task.done" (remove)="removeTask($index)"></app-task>
+}
+<button (click)="addNewTask()">+</button>
